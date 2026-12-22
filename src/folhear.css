@@ -1,0 +1,371 @@
+:host {
+    --destaque: var(--folhear-destaque, #2450c8);
+    --fundo: var(--folhear-fundo, transparent);
+    --papel: var(--folhear-papel, #fff);
+    --texto: var(--folhear-texto, #1c2430);
+    display: block;
+    height: min(80vh, 860px);
+    color: var(--texto);
+}
+
+:host([hidden]),
+[hidden] {
+    display: none !important;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.folhear {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100%;
+    background: var(--fundo);
+    container-type: size;
+    font: 500 14px/1.2 system-ui, sans-serif;
+}
+
+:host(:fullscreen) .folhear {
+    background: var(--folhear-fundo, #e4e7ea);
+}
+
+/* Livro */
+
+.palco {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    padding: 28px 76px;
+    overflow: clip;
+    outline-offset: -3px;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.palco:focus {
+    outline: none;
+}
+
+.palco:focus-visible {
+    outline: 2px solid var(--destaque);
+}
+
+.area {
+    position: relative;
+    width: var(--largura-area);
+    height: var(--altura-area);
+    margin: auto;
+}
+
+/* Sem largura: fica em cima da lombada, e as páginas se posicionam a partir dela */
+.livro {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: var(--altura);
+    transform: translateX(var(--deslocamento, 0));
+    transition: transform .6s ease-in-out;
+}
+
+.sem-deslizar {
+    transition: none;
+}
+
+.pagina {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--largura);
+    height: var(--altura);
+    visibility: hidden;
+    transform-origin: 0 0;
+}
+
+.visivel {
+    visibility: visible;
+    box-shadow: 0 6px 24px rgb(0 0 0 / .18);
+}
+
+.assentada,
+.embaixo {
+    z-index: 1;
+}
+
+.esquerda {
+    transform: translateX(-100%);
+}
+
+.parada {
+    z-index: 2;
+    box-shadow: none;
+}
+
+.verso {
+    z-index: 3;
+    box-shadow: none;
+    filter: drop-shadow(0 2px 10px rgb(0 0 0 / .3));
+    will-change: transform;
+}
+
+.papel {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--papel);
+    container-type: size;
+}
+
+.papel::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: '';
+}
+
+.esquerda .papel::after {
+    background: linear-gradient(to left, rgb(0 0 0 / .2), rgb(0 0 0 / .05) 4%, transparent 10%);
+}
+
+.direita .papel::after {
+    background: linear-gradient(to right, rgb(0 0 0 / .16), rgb(0 0 0 / .04) 4%, transparent 10%);
+}
+
+.uma-pagina .papel::after {
+    background: none;
+}
+
+::slotted(*) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+::slotted(img) {
+    max-width: none;
+    object-fit: contain;
+}
+
+/* Encostada no vinco, com o eixo x apontando para o canto que foi puxado */
+.luz {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: calc(var(--altura) * 4);
+    margin-top: calc(var(--altura) * -2);
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: 0 50%;
+}
+
+.embaixo .luz {
+    background: linear-gradient(to right, rgb(0 0 0 / .38), rgb(0 0 0 / .12) 30%, transparent 80%);
+}
+
+.verso .luz {
+    background: linear-gradient(to right, rgb(0 0 0 / .22), rgb(255 255 255 / .45) 14%, rgb(0 0 0 / .1) 42%, transparent);
+}
+
+.assentada .luz,
+.parada .luz {
+    display: none;
+}
+
+.arrastando {
+    cursor: grabbing;
+}
+
+.ampliado .palco {
+    overflow: auto;
+    cursor: grab;
+    touch-action: auto;
+}
+
+.ampliado .arrastando {
+    cursor: grabbing;
+}
+
+.ampliado .seta {
+    background: var(--papel);
+    box-shadow: 0 2px 10px rgb(0 0 0 / .2);
+}
+
+/* Controles */
+
+button,
+.ferramenta {
+    display: inline-grid;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    place-items: center;
+    transition: background .15s, color .15s, opacity .15s;
+}
+
+button:hover,
+.ferramenta:hover {
+    background: color-mix(in srgb, var(--destaque) 14%, transparent);
+    color: var(--destaque);
+}
+
+button:focus-visible,
+.ferramenta:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+}
+
+svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.seta {
+    position: absolute;
+    top: calc(50% - 50px);
+    width: 48px;
+    height: 48px;
+}
+
+.seta svg {
+    width: 28px;
+    height: 28px;
+}
+
+.seta-anterior {
+    left: 14px;
+}
+
+.seta-proxima {
+    right: 14px;
+}
+
+.seta:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.barra {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    width: min(100%, 860px);
+    margin: 0 auto;
+    padding: 0 16px 12px;
+}
+
+.trilho {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+input {
+    display: block;
+    width: 100%;
+    height: 32px;
+    margin: 0;
+    appearance: none;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+    color: color-mix(in srgb, var(--texto) 25%, transparent);
+    cursor: pointer;
+}
+
+input::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+    appearance: none;
+    border: 0;
+    border-radius: 50%;
+    background: var(--destaque);
+}
+
+input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--destaque);
+}
+
+.indicador {
+    min-width: 76px;
+    margin: 0 6px 0 10px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.previa {
+    position: absolute;
+    bottom: 100%;
+    left: calc(8px + (100% - 16px) * var(--posicao, 0));
+    z-index: 5;
+    display: grid;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 6px;
+    background: var(--texto);
+    color: var(--papel);
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+    transform: translateX(-50%);
+    transition: opacity .15s;
+}
+
+.previa.visivel {
+    opacity: 1;
+}
+
+.previa img {
+    display: block;
+    width: 92px;
+    height: auto;
+}
+
+.previa span {
+    min-width: 24px;
+}
+
+/* Tela estreita vira arrastando ou tocando, as setas laterais só cobririam a página */
+@container (max-width: 640px) {
+    .palco {
+        padding: 14px 16px;
+    }
+
+    .seta {
+        display: none;
+    }
+
+    .barra {
+        padding: 0 10px 8px;
+    }
+
+    .indicador {
+        min-width: 52px;
+        margin: 0 2px 0 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .livro {
+        transition: none;
+    }
+}

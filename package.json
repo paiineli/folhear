@@ -1,0 +1,31 @@
+{
+  "name": "folhear",
+  "version": "0.1.0",
+  "description": "Pages that turn like paper, from a single HTML tag. No dependencies.",
+  "type": "module",
+  "main": "src/folhear.js",
+  "exports": {
+    ".": "./src/folhear.js",
+    "./folhear.css": "./src/folhear.css"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "demo": "npx --yes http-server . -c-1 -p 8080"
+  },
+  "keywords": [
+    "flipbook",
+    "page-flip",
+    "page-turn",
+    "book",
+    "web-component",
+    "custom-element"
+  ],
+  "author": "Lucas Paineli Gimenes",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paiineli/folhear.git"
+  }
+}

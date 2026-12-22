@@ -1,0 +1,199 @@
+:root {
+    --tinta: #1c2430;
+    --amarelo: #f7bf16;
+    --azul: #2450c8;
+    --mesa: #d5dbe1;
+}
+
+body {
+    height: 100dvh;
+    margin: 0;
+    background: var(--mesa);
+}
+
+folhear-livro {
+    height: 100%;
+    --folhear-fundo: var(--mesa);
+    --folhear-destaque: var(--azul);
+    --folhear-texto: var(--tinta);
+}
+
+folhear-livro:not(:defined) {
+    visibility: hidden;
+}
+
+/* cqw mede a largura da página, então o texto acompanha o tamanho do livro */
+article {
+    position: relative;
+    padding: 12cqw 11cqw;
+    color: var(--tinta);
+    font: 4.1cqw/1.55 Georgia, 'Times New Roman', serif;
+}
+
+article h2 {
+    margin: 0 0 7cqw;
+    font-size: 8.4cqw;
+    font-weight: 400;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+article p {
+    margin: 0 0 1em;
+}
+
+article a {
+    color: inherit;
+}
+
+article footer {
+    position: absolute;
+    right: 0;
+    bottom: 6cqw;
+    left: 0;
+    font-size: 3.2cqw;
+    text-align: center;
+}
+
+.capa {
+    display: flex;
+    flex-direction: column;
+    background: var(--amarelo);
+}
+
+.capa svg {
+    width: 58cqw;
+    margin: 4cqw auto auto;
+}
+
+.capa-folha {
+    fill: #fff;
+}
+
+.capa-dobra {
+    fill: var(--azul);
+}
+
+.capa h1 {
+    margin: 0;
+    font-size: 23cqw;
+    font-weight: 400;
+    letter-spacing: -.03em;
+    line-height: 1;
+}
+
+.capa p {
+    margin: 3cqw 0 0;
+    font-size: 5cqw;
+    line-height: 1.3;
+}
+
+.contracapa {
+    justify-content: flex-end;
+}
+
+.contracapa p {
+    font-size: 4.1cqw;
+}
+
+.aviso {
+    display: grid;
+    background: var(--azul);
+    color: #fff;
+    font-size: 5cqw;
+    place-content: center;
+    text-align: center;
+}
+
+.sumario {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sumario a {
+    display: flex;
+    justify-content: space-between;
+    padding: 3.4cqw 0;
+    border-bottom: 1px solid rgb(28 36 48 / .25);
+    text-decoration: none;
+}
+
+.sumario a:hover {
+    color: var(--azul);
+}
+
+.sumario b {
+    font-weight: 400;
+}
+
+.figura {
+    display: grid;
+    place-items: center;
+}
+
+.figura svg {
+    height: 108cqw;
+    fill: none;
+    stroke: var(--azul);
+    stroke-width: 3;
+}
+
+.figura text {
+    fill: var(--tinta);
+    stroke: none;
+    font-size: 46px;
+    text-anchor: middle;
+}
+
+.figura .menor {
+    font-size: 30px;
+}
+
+.numero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--amarelo);
+}
+
+.numero strong {
+    font-size: 62cqw;
+    font-weight: 400;
+    font-variant-numeric: lining-nums;
+    letter-spacing: -.05em;
+    line-height: .9;
+}
+
+.numero p {
+    margin-top: 6cqw;
+    font-size: 5.4cqw;
+    line-height: 1.35;
+}
+
+article table {
+    width: 100%;
+    margin-bottom: 6cqw;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+article th,
+article td {
+    padding: 1.8cqw 0;
+    border-bottom: 1px solid rgb(28 36 48 / .25);
+    font-weight: 400;
+    text-align: left;
+}
+
+article th + th,
+article td + td {
+    text-align: right;
+}
+
+article pre {
+    margin: 0 0 6cqw;
+    padding: 4cqw;
+    background: #eef1f5;
+    font: 3.1cqw/1.6 ui-monospace, Consolas, monospace;
+}

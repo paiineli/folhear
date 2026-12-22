@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Papel, um livro curto | Folhear</title>
+    <meta name="description" content="Demonstração do Folhear, um livro que vira página no navegador com uma única tag.">
+    <link rel="icon" href="../docs/assets/icon.svg">
+    <link rel="stylesheet" href="demo.css">
+    <script type="module" src="../src/folhear.js"></script>
+</head>
+<body>
+    <folhear-livro som endereco="pagina" aria-label="Papel, um livro curto">
+        <article class="capa">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+                <path class="capa-folha" d="M40 20h120v104l-56 56H40z" />
+                <path class="capa-dobra" d="M160 124l-56 56 -6-50z" />
+            </svg>
+            <h1>Papel</h1>
+            <p>um livro curto sobre<br>dobrar folhas</p>
+        </article>
+
+        <article class="aviso">
+            <p>Este livro é feito de HTML.<br>Puxe o canto da página.</p>
+        </article>
+
+        <article>
+            <h2>Sumário</h2>
+            <ol class="sumario">
+                <li><a href="#pagina/4"><span>O tamanho A</span><b>4</b></a></li>
+                <li><a href="#pagina/6"><span>Quarenta e duas dobras</span><b>6</b></a></li>
+                <li><a href="#pagina/8"><span>O lado da fibra</span><b>8</b></a></li>
+                <li><a href="#pagina/9"><span>Faça o seu</span><b>9</b></a></li>
+            </ol>
+        </article>
+
+        <article>
+            <h2>O tamanho A</h2>
+            <p>Corte uma folha A4 ao meio e as duas metades têm a mesma forma da folha inteira. Só um retângulo faz isso, o de lados 1 e √2.</p>
+            <p>A série começa no A0, com um metro quadrado. Cada corte dá o número seguinte, então dezesseis folhas A4 cobrem um A0.</p>
+            <p>É por isso que uma folha A4 de papel 75&nbsp;g/m² pesa menos de 5 gramas.</p>
+            <footer>4</footer>
+        </article>
+
+        <article class="figura">
+            <svg viewBox="0 0 594 841" role="img" aria-label="Folha A0 cortada ao meio até o A6">
+                <path d="M1 1h592v839H1zM1 420h592M297 420v420M297 630h296M445 630v210M445 735h148" />
+                <text x="297" y="225">A1</text>
+                <text x="149" y="645">A2</text>
+                <text x="445" y="540">A3</text>
+                <text x="371" y="750">A4</text>
+                <text class="menor" x="519" y="695">A5</text>
+                <text class="menor" x="519" y="800">A6</text>
+            </svg>
+            <footer>5</footer>
+        </article>
+
+        <article class="numero">
+            <strong>42</strong>
+            <p>dobras bastariam para uma folha de 0,1 mm passar da Lua.</p>
+            <footer>6</footer>
+        </article>
+
+        <article>
+            <h2>Cada dobra, o dobro</h2>
+            <table>
+                <thead><tr><th>Dobras</th><th>Espessura</th></tr></thead>
+                <tbody>
+                    <tr><td>7</td><td>1,3 cm</td></tr>
+                    <tr><td>10</td><td>10 cm</td></tr>
+                    <tr><td>20</td><td>105 m</td></tr>
+                    <tr><td>30</td><td>107 km</td></tr>
+                    <tr><td>42</td><td>439.805 km</td></tr>
+                </tbody>
+            </table>
+            <p>Na prática o papel acaba antes. O recorde é de Britney Gallivan, doze dobras em 2002, com um rolo de mais de um quilômetro.</p>
+            <footer>7</footer>
+        </article>
+
+        <article>
+            <h2>O lado da fibra</h2>
+            <p>Na máquina, as fibras do papel se alinham no sentido em que a folha corre. Dobrar a favor delas dá um vinco limpo. Contra, a borda racha.</p>
+            <p>Em um livro bem feito a fibra corre junto da lombada. É o que deixa a página cair aberta em vez de voltar na sua mão.</p>
+            <footer>8</footer>
+        </article>
+
+        <article>
+            <h2>Faça o seu</h2>
+            <pre><code>&lt;script type="module"
+  src="folhear.js"&gt;&lt;/script&gt;
+
+&lt;folhear-livro&gt;
+  &lt;img src="1.jpg" alt="Capa"&gt;
+  &lt;img src="2.jpg" alt="..."&gt;
+  &lt;img src="3.jpg" alt="..."&gt;
+&lt;/folhear-livro&gt;</code></pre>
+            <p>Cada filho da tag é uma página. Pode ser imagem, texto, tabela ou o que couber.</p>
+            <footer>9</footer>
+        </article>
+
+        <article class="capa contracapa">
+            <p>Código aberto em<br><a href="https://github.com/paiineli/folhear">github.com/paiineli/folhear</a></p>
+        </article>
+    </folhear-livro>
+</body>
+</html>

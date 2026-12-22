@@ -1,0 +1,5 @@
+# Normaliza o fim de linha no repositório, cada máquina converte na saída.
+* text=auto
+
+*.png binary
+*.gif binary
