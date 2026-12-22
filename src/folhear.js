@@ -1,4 +1,4 @@
-/*! Folhear 0.2.0 | (c) 2026 Lucas Paineli Gimenes | MIT | https://github.com/paiineli/folhear */
+/*! Folhear 0.2.1 | (c) 2026 Lucas Paineli Gimenes | MIT | https://github.com/paiineli/folhear */
 
 // O CSS leva o mesmo ?v= do script, para os dois saírem do cache juntos
 const ENDERECO_CSS = new URL('./folhear.css', import.meta.url).href + new URL(import.meta.url).search;

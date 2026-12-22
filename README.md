@@ -21,7 +21,7 @@
   The sheet folds, casts a shadow and falls into place. Two files, no build step, nothing to configure.
 </p>
 
-<h3 align="center"><a href="#getting-started"><ins>Get started →</ins></a> &nbsp;·&nbsp; <a href="#options"><ins>Options</ins></a></h3>
+<h3 align="center"><a href="https://paiineli.github.io/folhear/"><ins>Try it live</ins></a> &nbsp;·&nbsp; <a href="#getting-started"><ins>Get started →</ins></a> &nbsp;·&nbsp; <a href="#options"><ins>Options</ins></a></h3>
 
 <p align="center">
   <img src="docs/assets/readme-hero.gif" alt="An open book whose right page is pulled by the bottom corner, folds over to the left and is then turned back" width="960" />
@@ -187,11 +187,15 @@ The parts are `moldura`, `palco`, `pagina`, `seta`, `barra`, `trilho`, `previa`,
 src/folhear.js    the component: fold geometry, turning, gestures, controls
 src/folhear.css   its styles, loaded inside the shadow DOM
 demo/             the book in the pictures above, made of HTML
+index.html, pt/   the project site, in English and Portuguese
+site/             styles and script of the site
+testes/           tests that turn pages in a real browser
 docs/             README assets and translation
 ```
 
 ```bash
-npm run demo      # http://localhost:8080/demo/
+npm run demo      # site at http://localhost:8080, book at /demo/
+npm test          # Node 22+, uses the Chrome or Edge you already have
 ```
 
 No build step and no dependencies. Issues and pull requests are welcome.

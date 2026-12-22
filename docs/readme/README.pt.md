@@ -21,7 +21,7 @@
   A folha dobra, faz sombra e cai no lugar. Dois arquivos, sem build, nada para configurar.
 </p>
 
-<h3 align="center"><a href="#como-começar"><ins>Como começar →</ins></a> &nbsp;·&nbsp; <a href="#opções"><ins>Opções</ins></a></h3>
+<h3 align="center"><a href="https://paiineli.github.io/folhear/pt/"><ins>Testar ao vivo</ins></a> &nbsp;·&nbsp; <a href="#como-começar"><ins>Como começar →</ins></a> &nbsp;·&nbsp; <a href="#opções"><ins>Opções</ins></a></h3>
 
 <p align="center">
   <img src="../assets/readme-hero.gif" alt="Livro aberto com a página da direita puxada pelo canto de baixo, dobrando para a esquerda e depois voltando" width="960" />
@@ -185,11 +185,15 @@ As partes são `moldura`, `palco`, `pagina`, `seta`, `barra`, `trilho`, `previa`
 src/folhear.js    o componente: geometria da dobra, virada, gestos, controles
 src/folhear.css   o estilo dele, carregado dentro do shadow DOM
 demo/             o livro das imagens acima, feito de HTML
+index.html, pt/   o site do projeto, em inglês e português
+site/             estilo e script do site
+testes/           testes que viram páginas em um navegador de verdade
 docs/             imagens e tradução do README
 ```
 
 ```bash
-npm run demo      # http://localhost:8080/demo/
+npm run demo      # site em http://localhost:8080, livro em /demo/
+npm test          # Node 22+, usa o Chrome ou o Edge que você já tem
 ```
 
 Sem build e sem dependências. Issues e pull requests são bem-vindos.

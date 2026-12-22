@@ -1,14 +1,15 @@
 # Run
 
-- `npm run demo`: serves the repository, open `http://localhost:8080/demo/`.
-- There is no build and no test suite. Prove a change by turning pages in the demo: drag, corner hover, click, keyboard, zoom, and a 390px wide window.
+- `npm run demo`: serves the repository. Site at `http://localhost:8080`, the book alone at `/demo/`.
+- `npm test`: turns pages in a headless Chrome or Edge (Node 22+, `NAVEGADOR` sets another path). There is no build.
+- The tests do not see the fold. For a visual change, also turn pages in the demo: drag, corner hover, zoom, and a 390px wide window.
 
 # Rules
 
-- Code is in Brazilian Portuguese: identifiers, files, CSS classes, attributes, comments, commits. No accents in identifiers. Only README, AGENTS.md and the GitHub About are in English.
+- Code is in Brazilian Portuguese: identifiers, files, CSS classes, attributes, comments, commits. No accents in identifiers. Only README, AGENTS.md, the root `index.html` and the GitHub About are in English.
 - Zero dependencies and no build step. The component stays in two files, `src/folhear.js` and `src/folhear.css`.
 - Attributes, methods, the `virar` event, `--folhear-*` and `::part` names are public API. Renaming one breaks other people's sites.
-- Every option goes in both READMEs. New text on screen goes in `TEXTOS`, in `pt` and `en`.
+- Every option goes in both READMEs and in the table of both site pages, `index.html` and `pt/index.html`. The two pages change together. New text on screen goes in `TEXTOS`, in `pt` and `en`.
 - The version lives in `package.json` and in the first line of `src/folhear.js`. Change both.
 - No inline CSS in HTML. The script only sets what changes per frame (transform, clip-path, sizes).
 - Avoid comments. Only when code does not describe; why, not how.

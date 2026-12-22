@@ -1,0 +1,350 @@
+:root {
+    --linha: rgb(28 36 48 / .16);
+    color-scheme: light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    --folhear-fundo: var(--mesa);
+    --folhear-destaque: var(--azul);
+    --folhear-texto: var(--tinta);
+    margin: 0;
+    background: #fff;
+    color: var(--tinta);
+    font: 17px/1.55 system-ui, 'Segoe UI', sans-serif;
+}
+
+.topo,
+.abertura,
+.ajustes,
+.faixa,
+.rodape {
+    padding-inline: max(20px, (100% - 1200px) / 2);
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+.abertura h1,
+.faixa h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -.02em;
+    line-height: 1.08;
+    text-wrap: balance;
+}
+
+.faixa h2 {
+    font-size: clamp(28px, 3vw, 38px);
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--folhear-destaque);
+    outline-offset: 3px;
+}
+
+.topo :focus-visible,
+.faixa :focus-visible {
+    outline-color: var(--azul);
+}
+
+/* O fundo do livro na página acompanha a cor escolhida */
+[data-tema='branco'] {
+    --folhear-fundo: #fff;
+}
+
+[data-tema='noite'] {
+    --folhear-fundo: var(--tinta);
+    --folhear-destaque: var(--amarelo);
+    --folhear-texto: #fff;
+}
+
+/* Topo */
+
+.topo {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding-block: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--linha);
+    background: #fff;
+    font-size: 16px;
+}
+
+.topo a {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.topo a:not(.botao):hover {
+    text-decoration: underline;
+}
+
+.marca {
+    margin-right: auto;
+    font: 24px/1 Georgia, 'Times New Roman', serif;
+}
+
+.marca img {
+    width: 32px;
+    height: 32px;
+}
+
+/* Cores do próprio GitHub, para o botão ser reconhecido de longe */
+.botao {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 6px;
+    background: #24292f;
+    color: #fff;
+    font: 600 16px/1 system-ui, 'Segoe UI', sans-serif;
+    text-decoration: none;
+}
+
+.botao:hover {
+    background: #32383f;
+}
+
+.botao svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+/* Abertura */
+
+.abertura {
+    padding-block: clamp(24px, 3vw, 40px) 16px;
+    background: var(--folhear-fundo);
+    color: var(--folhear-texto);
+}
+
+.chamada {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 12px 56px;
+    align-items: end;
+}
+
+.abertura h1 {
+    font-size: clamp(34px, 4vw, 50px);
+}
+
+.chamada p {
+    max-width: 52ch;
+}
+
+.abertura folhear-livro {
+    height: clamp(440px, 64vh, 680px);
+}
+
+/* Ajustes */
+
+.ajustes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    justify-content: space-between;
+    padding-block: 20px;
+    border-block: 1px solid var(--linha);
+    background: #fff;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+legend {
+    margin-bottom: 6px;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.escolhas {
+    display: flex;
+    padding: 3px;
+    border-radius: 8px;
+    background: #e3e8ed;
+}
+
+.escolhas label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.escolhas label:hover {
+    background: rgb(255 255 255 / .45);
+}
+
+.escolhas label:has(:checked) {
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(28 36 48 / .25);
+    font-weight: 600;
+}
+
+.escolhas label:has(:focus-visible) {
+    outline: 3px solid var(--azul);
+    outline-offset: 1px;
+}
+
+.escolhas input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+    opacity: 0;
+}
+
+/* Faixas */
+
+.faixa {
+    padding-block: clamp(44px, 5vw, 68px);
+}
+
+.faixa p {
+    max-width: 62ch;
+    margin-top: 12px;
+}
+
+.usar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 32px 56px;
+    align-items: start;
+}
+
+.usar .botao {
+    margin-top: 22px;
+}
+
+.bloco {
+    position: relative;
+    min-width: 0;
+}
+
+.bloco pre {
+    margin: 0;
+    padding: 22px 110px 22px 24px;
+    border-radius: 6px;
+    background: var(--tinta);
+    color: #fff;
+    font: 15px/1.65 ui-monospace, Consolas, monospace;
+    overflow-x: auto;
+}
+
+.copiar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 4px;
+    background: #38445a;
+    color: #fff;
+    cursor: pointer;
+    font: 600 14px/1 system-ui, 'Segoe UI', sans-serif;
+}
+
+.copiar:hover {
+    background: #4a5873;
+}
+
+.opcoes {
+    background: #e9edf1;
+}
+
+.rolagem {
+    margin: 24px 0;
+    overflow-x: auto;
+}
+
+.rolagem table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rolagem th,
+.rolagem td {
+    padding: 13px 24px 13px 0;
+    border-bottom: 1px solid var(--linha);
+    text-align: left;
+    vertical-align: top;
+}
+
+code {
+    font: .92em ui-monospace, Consolas, monospace;
+}
+
+.rolagem td:first-child {
+    white-space: nowrap;
+}
+
+.rodape {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    justify-content: space-between;
+    padding-block: 36px;
+    background: var(--tinta);
+    color: #fff;
+    font-size: 15px;
+}
+
+@media (max-width: 860px) {
+    .chamada,
+    .usar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ajustes {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 560px) {
+    .topo .botao {
+        padding: 0 11px;
+    }
+
+    .estrelas span:not(.total) {
+        display: none;
+    }
+
+    .bloco pre {
+        padding: 64px 18px 20px;
+        font-size: 13px;
+    }
+}
