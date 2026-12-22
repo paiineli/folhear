@@ -9,6 +9,7 @@
 - Zero dependencies and no build step. The component stays in two files, `src/folhear.js` and `src/folhear.css`.
 - Attributes, methods, the `virar` event, `--folhear-*` and `::part` names are public API. Renaming one breaks other people's sites.
 - Every option goes in both READMEs. New text on screen goes in `TEXTOS`, in `pt` and `en`.
+- The version lives in `package.json` and in the first line of `src/folhear.js`. Change both.
 - No inline CSS in HTML. The script only sets what changes per frame (transform, clip-path, sizes).
 - Avoid comments. Only when code does not describe; why, not how.
 - MIT license. Never paste code from turn.js (non-commercial license) or from other flipbook libraries.

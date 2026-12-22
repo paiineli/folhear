@@ -107,6 +107,20 @@ That is the whole setup. With npm, `npm install github:paiineli/folhear` and `im
 
 The page has to be served over HTTP, browsers do not load modules from `file://`. It works in browsers from 2023 on (Chrome and Edge 111, Firefox 113, Safari 16.4).
 
+### Older browsers
+
+There the tag is never registered, so its pages are still plain HTML. Show them as a scrolling list:
+
+```css
+folhear-livro:not(:defined) { display: block; overflow: auto; animation: show 0s 2s both; }
+folhear-livro:not(:defined) > * { display: block; width: 100%; margin: 16px auto; }
+@keyframes show { from { visibility: hidden; } to { visibility: visible; } }
+```
+
+The two second delay keeps the list from flashing while the script loads.
+
+When you update, add a version to the script (`folhear.js?v=2`) and the stylesheet follows it past the cache.
+
 ## Options
 
 The code is in Portuguese, so the attributes are too.
@@ -137,6 +151,18 @@ livro.addEventListener('virar', (evento) => {
 });
 ```
 
+To use buttons of your own, hide the built-in ones and drive the book:
+
+```js
+livro.ampliado = true;          // zoom, fires "zoom"
+livro.somLigado = false;        // sound, fires "som" (the tag needs the som attribute)
+livro.focus();                  // arrow keys work without a click first
+```
+
+```css
+folhear-livro::part(ferramenta) { display: none; }
+```
+
 Pages added or removed from the tag later are picked up on their own.
 
 ### Styling
@@ -153,7 +179,7 @@ folhear-livro {
 folhear-livro::part(barra) { display: none; }
 ```
 
-The parts are `moldura`, `palco`, `pagina`, `seta`, `barra`, `previa`, `indicador` and `ferramenta`. Inside an HTML page, `cqw` measures the page width, so text sized with it grows and shrinks with the book.
+The parts are `moldura`, `palco`, `pagina`, `seta`, `barra`, `trilho`, `previa`, `indicador` and `ferramenta`. Inside an HTML page, `cqw` measures the page width, so text sized with it grows and shrinks with the book. Mark an image with `data-previa` to use it as that page's thumbnail in the bar.
 
 ## Development
 

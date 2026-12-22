@@ -18,8 +18,23 @@ folhear-livro {
     --folhear-texto: var(--tinta);
 }
 
+/* Navegador antigo mostra as páginas em rolagem. O atraso evita que isso pisque enquanto o livro carrega */
 folhear-livro:not(:defined) {
-    visibility: hidden;
+    display: block;
+    overflow: auto;
+    animation: aparecer 0s 2s both;
+}
+
+folhear-livro:not(:defined) > * {
+    aspect-ratio: 210 / 297;
+    max-width: 800px;
+    margin: 16px auto;
+    background-color: #fff;
+}
+
+@keyframes aparecer {
+    from { visibility: hidden; }
+    to { visibility: visible; }
 }
 
 /* cqw mede a largura da página, então o texto acompanha o tamanho do livro */

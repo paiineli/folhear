@@ -107,6 +107,20 @@ Copie [`folhear.js`](../../src/folhear.js) e [`folhear.css`](../../src/folhear.c
 
 A página precisa ser servida por HTTP, o navegador não carrega módulo a partir de `file://`. Funciona em navegadores de 2023 em diante (Chrome e Edge 111, Firefox 113, Safari 16.4).
 
+### Navegadores antigos
+
+Neles a tag não é registrada, então as páginas continuam sendo HTML comum. Mostre em rolagem:
+
+```css
+folhear-livro:not(:defined) { display: block; overflow: auto; animation: aparecer 0s 2s both; }
+folhear-livro:not(:defined) > * { display: block; width: 100%; margin: 16px auto; }
+@keyframes aparecer { from { visibility: hidden; } to { visibility: visible; } }
+```
+
+O atraso de dois segundos evita que a lista pisque enquanto o script carrega.
+
+Ao atualizar, coloque uma versão no script (`folhear.js?v=2`) e o CSS sai do cache junto com ele.
+
 ## Opções
 
 | Atributo | Exemplo | Efeito |
@@ -135,6 +149,18 @@ livro.addEventListener('virar', (evento) => {
 });
 ```
 
+Para usar botões seus, esconda os que vêm prontos e comande o livro:
+
+```js
+livro.ampliado = true;          // zoom, dispara "zoom"
+livro.somLigado = false;        // som, dispara "som" (a tag precisa do atributo som)
+livro.focus();                  // as setas do teclado funcionam sem clicar antes
+```
+
+```css
+folhear-livro::part(ferramenta) { display: none; }
+```
+
 Página incluída ou retirada da tag depois é percebida sozinha.
 
 ### Aparência
@@ -151,7 +177,7 @@ folhear-livro {
 folhear-livro::part(barra) { display: none; }
 ```
 
-As partes são `moldura`, `palco`, `pagina`, `seta`, `barra`, `previa`, `indicador` e `ferramenta`. Dentro de uma página HTML, `cqw` mede a largura da página, então o texto nessa unidade cresce e diminui junto com o livro.
+As partes são `moldura`, `palco`, `pagina`, `seta`, `barra`, `trilho`, `previa`, `indicador` e `ferramenta`. Dentro de uma página HTML, `cqw` mede a largura da página, então o texto nessa unidade cresce e diminui junto com o livro. Marque uma imagem com `data-previa` para ela virar a miniatura daquela página na barra.
 
 ## Desenvolvimento
 

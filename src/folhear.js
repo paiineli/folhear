@@ -1,4 +1,7 @@
-const ENDERECO_CSS = new URL('./folhear.css', import.meta.url).href;
+/*! Folhear 0.2.0 | (c) 2026 Lucas Paineli Gimenes | MIT | https://github.com/paiineli/folhear */
+
+// O CSS leva o mesmo ?v= do script, para os dois saírem do cache juntos
+const ENDERECO_CSS = new URL('./folhear.css', import.meta.url).href + new URL(import.meta.url).search;
 const PROPORCAO_A4 = 1 / Math.SQRT2;
 const DURACAO_PADRAO = 900;
 const ESCALA_ZOOM = 2;
@@ -40,7 +43,7 @@ const ESTRUTURA = `
     <button type="button" class="seta seta-proxima" part="seta" data-icone="proxima"></button>
     <div class="barra" part="barra">
         <div class="trilho">
-            <input type="range" min="1" value="1" step="1">
+            <input type="range" part="trilho" min="1" value="1" step="1">
             <div class="previa" part="previa" aria-hidden="true"><img alt="" hidden><span></span></div>
         </div>
         <output class="indicador" part="indicador" aria-live="polite"></output>
@@ -158,6 +161,7 @@ export class FolhearLivro extends HTMLElement {
     #quadro = 0;
     #instante = 0;
     #ampliado = false;
+    #focarAoRevelar = false;
     #somLigado = lerSomLigado();
     #textos = TEXTOS.en;
     #escutas;
@@ -178,7 +182,11 @@ export class FolhearLivro extends HTMLElement {
         this.#versoEmBranco = this.#criarPagina();
 
         const folhaDeEstilo = buscar('link');
-        const revelar = () => { this.#moldura.hidden = false; this.#medir(); };
+        const revelar = () => {
+            this.#moldura.hidden = false;
+            this.#medir();
+            if (this.#focarAoRevelar) this.focus();
+        };
         folhaDeEstilo.addEventListener('load', revelar);
         folhaDeEstilo.addEventListener('error', revelar);
         this.#ligarControles();
@@ -232,6 +240,34 @@ export class FolhearLivro extends HTMLElement {
         this.#indice = indice;
         this.#assentar();
         return true;
+    }
+
+    get ampliado() { return this.#ampliado; }
+
+    set ampliado(ligar) {
+        if (this.#ampliado === Boolean(ligar)) return;
+        this.#ampliado = Boolean(ligar);
+        this.#moldura.classList.toggle('ampliado', this.#ampliado);
+        this.#rotular();
+        this.#medir();
+        const palco = this.#palco;
+        if (this.#ampliado) palco.scrollTo((palco.scrollWidth - palco.clientWidth) / 2, 0);
+        this.dispatchEvent(new CustomEvent('zoom', { detail: { ampliado: this.#ampliado } }));
+    }
+
+    get somLigado() { return this.#somLigado; }
+
+    set somLigado(ligar) {
+        this.#somLigado = Boolean(ligar);
+        gravarSomLigado(this.#somLigado);
+        this.#rotular();
+        this.dispatchEvent(new CustomEvent('som', { detail: { ligado: this.#somLigado } }));
+    }
+
+    // Antes de o CSS carregar o livro está escondido e não recebe foco, então o pedido fica guardado
+    focus() {
+        this.#focarAoRevelar = this.#moldura.hidden;
+        this.#palco.focus({ preventScroll: true });
     }
 
     //////////////////// PÁGINAS ////////////////////
@@ -678,7 +714,7 @@ export class FolhearLivro extends HTMLElement {
             ArrowLeft: () => this.anterior(), PageUp: () => this.anterior(),
             ArrowRight: () => this.proxima(), PageDown: () => this.proxima(),
             Home: () => this.irPara(1), End: () => this.irPara(this.total),
-            Escape: () => this.#ampliar(false),
+            Escape: () => { this.ampliado = false; },
         };
         if (!acoes[evento.key]) return;
         if (evento.key !== 'Escape') evento.preventDefault();
@@ -692,12 +728,8 @@ export class FolhearLivro extends HTMLElement {
     #ligarControles() {
         this.#raiz.querySelector('.seta-anterior').addEventListener('click', () => this.anterior());
         this.#raiz.querySelector('.seta-proxima').addEventListener('click', () => this.proxima());
-        this.#controle('zoom').addEventListener('click', () => this.#ampliar(!this.#ampliado));
-        this.#controle('som').addEventListener('click', () => {
-            this.#somLigado = !this.#somLigado;
-            gravarSomLigado(this.#somLigado);
-            this.#rotular();
-        });
+        this.#controle('zoom').addEventListener('click', () => { this.ampliado = !this.#ampliado; });
+        this.#controle('som').addEventListener('click', () => { this.somLigado = !this.#somLigado; });
         this.#controle('tela-cheia').addEventListener('click', () => {
             if (document.fullscreenElement) document.exitFullscreen();
             else this.requestFullscreen();
@@ -721,22 +753,12 @@ export class FolhearLivro extends HTMLElement {
         const conteudo = this.#paginas[numero - 1]?.conteudo;
         if (!conteudo) return;
         const imagem = this.#previa.querySelector('img');
-        const temImagem = conteudo instanceof HTMLImageElement;
-        imagem.hidden = !temImagem;
-        if (temImagem && imagem.src !== conteudo.src) imagem.src = conteudo.src;
+        const original = conteudo.matches('img, [data-previa]') ? conteudo : conteudo.querySelector('[data-previa]');
+        imagem.hidden = !original;
+        if (original && imagem.src !== original.src) imagem.src = original.src;
         this.#previa.querySelector('span').textContent = numero;
         this.#previa.style.setProperty('--posicao', this.total > 1 ? (numero - 1) / (this.total - 1) : 0);
         this.#previa.classList.add('visivel');
-    }
-
-    #ampliar(ligar) {
-        if (this.#ampliado === ligar) return;
-        this.#ampliado = ligar;
-        this.#moldura.classList.toggle('ampliado', ligar);
-        this.#rotular();
-        this.#medir();
-        const palco = this.#palco;
-        if (ligar) palco.scrollTo((palco.scrollWidth - palco.clientWidth) / 2, 0);
     }
 
     #rotular() {
@@ -794,4 +816,5 @@ export class FolhearLivro extends HTMLElement {
     }
 }
 
-customElements.define('folhear-livro', FolhearLivro);
+// Sem suporte a slot manual (navegador anterior a 2023) a tag não é registrada, e a página pode mostrar o conteúdo em rolagem
+if ('assign' in HTMLSlotElement.prototype) customElements.define('folhear-livro', FolhearLivro);

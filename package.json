@@ -1,6 +1,6 @@
 {
   "name": "folhear",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pages that turn like paper, from a single HTML tag. No dependencies.",
   "type": "module",
   "main": "src/folhear.js",
